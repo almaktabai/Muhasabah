@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Muhasabah</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/muhasabah/app/favicon.ico"/>
+  <link rel="apple-touch-icon" href="/muhasabah/icon.png">
+  <link rel="manifest" href="/muhasabah/manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Muhasabah">
+  <meta name="theme-color" content="#FBCBA2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#5A3422" media="(prefers-color-scheme: dark)">
+  <script>
+    // In a plain Safari tab an iPhone can erase the answers after a week, so there the app opens only from its icon.
+    if ((/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))
+      && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches) location.replace('/muhasabah/');
+    else if ('serviceWorker' in navigator) navigator.serviceWorker.register('/muhasabah/app/sw.js').catch(() => {});
+  </script>
+</head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/muhasabah/app/_expo/static/js/web/entry-bad25311347baf55ecd30a01a5bc7441.js" defer></script>
+</body>
+</html>

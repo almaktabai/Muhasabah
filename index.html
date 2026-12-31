@@ -8,6 +8,18 @@
 <meta property="og:title" content="Muhasabah · محاسبة">
 <meta property="og:description" content="تابع عبادتك اليومية، وحدك أو مع أهلك وأصحابك.">
 <link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Muhasabah">
+<script>
+// Opened from its icon on an iPhone: go straight to the app.
+if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)location.replace('app/');
+// Android phones get the real app below, not the web version.
+addEventListener('beforeinstallprompt',e=>e.preventDefault());
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+document.documentElement.className=ios?'ios':/Android/.test(ua)?'android':'other';
+</script>
 <style>
 @font-face{font-family:Plex;src:url(r.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Plex;src:url(b.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -34,6 +46,14 @@ h2{font-size:18px;margin-bottom:8px}
 ol{padding-inline-start:22px}
 li{margin:6px 0}
 .note{background:var(--panel);border-radius:12px;padding:12px 16px;margin-top:16px;font-size:16px}
+.os{font-size:20px;margin:0 0 12px}
+#i ol{margin-top:12px}.big li{margin:14px 0;font-weight:700}.big svg{vertical-align:-4px;color:var(--link)}
+.hint{font-weight:400;color:var(--soft);font-size:16px}
+.ios #a,.android #i{display:none}.ios.all #a,.android.all #i{display:block}
+.ios.all #a,.android.all #i,.other #i{border-top:1px solid var(--line);margin-top:28px;padding-top:22px}
+main{display:flex;flex-direction:column}.ios #a{order:2}
+.more{order:3;font:inherit;color:var(--link);background:none;border:0;min-height:48px;margin-top:16px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.other .more,.all .more{display:none}
 </style>
 </head>
 <body>
@@ -45,20 +65,36 @@ li{margin:6px 0}
 </header>
 <main>
 <div class="top"><img src="icon.png" alt="" width="72" height="72"><div><h1 data-t="name"></h1><p data-t="about"></p></div></div>
-<a class="btn" id="get" href="muhasabah.apk" data-t="android"></a>
+<div id="a">
+<h2 class="os">Android</h2>
+<a class="btn" href="muhasabah.apk" data-t="android"></a>
 <p class="small" data-t="size"></p>
-<section><h2 data-t="howh"></h2><ol><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li></ol><p class="note" data-t="keep"></p></section>
-<section><h2 data-t="ih"></h2><p data-t="ip"></p></section>
+<section><h2 data-t="howh"></h2><ol><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li></ol></section>
+</div>
+<div id="i">
+<h2 class="os">iPhone</h2>
+<p data-t="ip"></p>
+<ol class="big">
+<li><span data-t="i1"></span> <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg><br><span class="hint" data-t="i1b"></span></li>
+<li><span data-t="i2"></span><br><span class="hint" data-t="i2b"></span></li>
+<li data-t="i3"></li>
+</ol>
+<p class="small" style="text-align:start" data-t="in"></p>
+</div>
+<p class="note" data-t="keep"></p>
+<button class="more" id="more"></button>
 </main>
 <script>
 const T={
-ar:{name:'محاسبة',about:'تابع عبادتك اليومية، وحدك أو مع أهلك وأصحابك.',android:'تنزيل لأجهزة أندرويد',size:'مجاني · 62 ميغابايت',howh:'طريقة التثبيت',s1:'اضغط زر التنزيل، ثم افتح الملف.',s2:'إذا طلب الهاتف السماح بالتثبيت من المتصفح، فاسمح بذلك.',s3:'اضغط «تثبيت»، ثم افتح التطبيق.',keep:'لا تحذف التطبيق بعد أن تبدأ: سجلك اليومي محفوظ على هاتفك فقط.',ih:'هاتف آيفون',ip:'نسخة آيفون ليست جاهزة بعد. ستجدها في هذه الصفحة عند صدورها.'},
-en:{name:'Muhasabah',about:'Keep track of your daily worship, alone or with family and friends.',android:'Download for Android',size:'Free · 62 MB',howh:'How to install',s1:'Tap the download button, then open the file.',s2:'If your phone asks, allow installing from your browser.',s3:'Tap Install, then open the app.',keep:'Once you start, don’t delete the app: your daily record is kept only on your phone.',ih:'iPhone',ip:'The iPhone version isn’t ready yet. It will be on this page when it is.'},
-fr:{name:'Muhasabah',about:'Suivez vos adorations quotidiennes, seul ou avec vos proches.',android:'Télécharger pour Android',size:'Gratuit · 62 Mo',howh:'Comment l’installer',s1:'Touchez le bouton de téléchargement, puis ouvrez le fichier.',s2:'Si le téléphone le demande, autorisez l’installation depuis le navigateur.',s3:'Touchez Installer, puis ouvrez l’application.',keep:'Une fois que vous avez commencé, ne supprimez pas l’application : votre suivi quotidien est gardé uniquement sur votre téléphone.',ih:'iPhone',ip:'La version iPhone n’est pas encore prête. Elle sera sur cette page dès sa sortie.'}};
+ar:{name:'محاسبة',about:'تابع عبادتك اليومية، وحدك أو مع أهلك وأصحابك.',android:'تنزيل لأجهزة أندرويد',size:'مجاني · 62 ميغابايت',howh:'طريقة التثبيت',s1:'اضغط زر التنزيل، ثم افتح الملف.',s2:'إذا طلب الهاتف السماح بالتثبيت من المتصفح، فاسمح بذلك.',s3:'اضغط «تثبيت»، ثم افتح التطبيق.',keep:'لا تحذف التطبيق بعد أن تبدأ: سجلك اليومي محفوظ على هاتفك فقط.',ip:'على آيفون لا يوجد ملف للتنزيل. أضِف محاسبة إلى شاشتك الرئيسية لتفتحها كأي تطبيق:',i1:'في متصفح Safari، اضغط زر المشاركة',i1b:'إذا لم تجده، فاضغط ••• أولًا.',i2:'اختر «إضافة إلى الشاشة الرئيسية»',i2b:'مرّر القائمة للأسفل إن لم تظهر، ثم اضغط «إضافة».',i3:'افتح محاسبة من أيقونتها على شاشتك',in:'مجاني، ويتيح لك الانضمام إلى مجموعات أصحابك على أندرويد. لا تتوفر فيه التذكيرات.',moreA:'هاتفك أندرويد؟',moreI:'هاتفك آيفون؟'},
+en:{name:'Muhasabah',about:'Keep track of your daily worship, alone or with family and friends.',android:'Download for Android',size:'Free · 62 MB',howh:'How to install',s1:'Tap the download button, then open the file.',s2:'If your phone asks, allow installing from your browser.',s3:'Tap Install, then open the app.',keep:'Once you start, don’t delete the app: your daily record is kept only on your phone.',ip:'On iPhone there is nothing to download. Add Muhasabah to your Home Screen and it opens like any app:',i1:'In Safari, tap the Share button',i1b:'If you don’t see it, tap ••• first.',i2:'Choose “Add to Home Screen”',i2b:'Scroll down the list if you don’t see it, then tap Add.',i3:'Open Muhasabah from its new icon',in:'Free, and works with friends’ groups on Android. Reminders aren’t available in this version.',moreA:'On Android instead?',moreI:'On iPhone instead?'},
+fr:{name:'Muhasabah',about:'Suivez vos adorations quotidiennes, seul ou avec vos proches.',android:'Télécharger pour Android',size:'Gratuit · 62 Mo',howh:'Comment l’installer',s1:'Touchez le bouton de téléchargement, puis ouvrez le fichier.',s2:'Si le téléphone le demande, autorisez l’installation depuis le navigateur.',s3:'Touchez Installer, puis ouvrez l’application.',keep:'Une fois que vous avez commencé, ne supprimez pas l’application : votre suivi quotidien est gardé uniquement sur votre téléphone.',ip:'Sur iPhone, il n’y a rien à télécharger. Ajoutez Muhasabah à votre écran d’accueil et ouvrez-la comme toute application :',i1:'Dans Safari, touchez le bouton Partager',i1b:'S’il n’apparaît pas, touchez d’abord •••.',i2:'Choisissez « Sur l’écran d’accueil »',i2b:'Faites défiler la liste si besoin, puis touchez Ajouter.',i3:'Ouvrez Muhasabah depuis sa nouvelle icône',in:'Gratuit, et compatible avec les groupes de vos amis sur Android. Les rappels ne sont pas disponibles dans cette version.',moreA:'Vous avez un Android ?',moreI:'Vous avez un iPhone ?'}};
 function show(l){document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);
+document.getElementById('more').textContent=T[l][ios?'moreA':'moreI'];
 document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{show(b.dataset.l);try{localStorage.l=b.dataset.l}catch{}});
+document.getElementById('more').onclick=()=>document.documentElement.classList.add('all');
 let l;try{l=localStorage.l}catch{}
 show(T[l]?l:'ar');
 </script>
